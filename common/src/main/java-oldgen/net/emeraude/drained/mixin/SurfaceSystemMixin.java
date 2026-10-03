@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
@@ -33,24 +34,49 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  * the green basins straight back.
  *
  * <p>Cross-version note: {@code buildSurface} is not overloaded on either line, and {@code seaLevel}
- * is a {@code private final int} on both. {@code Context.updateY} <em>does</em> diverge — four
- * parameters on 26.2, six on 1.21.1 — so the injection point names the method without a descriptor
- * and lets Mixin resolve it from the instruction. {@code waterHeight} is argument 2 in both.
+ * is a {@code private final int} on both. {@code Context.updateY} <em>does</em> diverge — six int
+ * parameters on 1.21.1, four on 26.2 — with {@code waterHeight} as argument 2 in both.
+ *
+ * <p>Hence two injectors, one full descriptor each, in a group that requires exactly one of them
+ * to apply on any line. Naming the method without a descriptor — what 1.0.0 did — matches both in
+ * dev, but on Fabric 1.21.1 the remapper cannot translate a member reference that has no
+ * descriptor: the production jar kept the Mojang name {@code updateY}, matched nothing, and the
+ * server crashed at its first chunk ("Scanned 0 target(s)") while every dev run stayed green.
  */
 @Mixin(SurfaceSystem.class)
 public abstract class SurfaceSystemMixin {
 
     @Shadow @Final private int seaLevel;
 
+    /** 1.21.1: {@code updateY(stoneDepthAbove, stoneDepthBelow, waterHeight, blockX, blockY, blockZ)}. */
+    @Group(name = "drained$seabed", min = 1, max = 1)
     @ModifyArg(
             method = "buildSurface",
             at =
                     @At(
                             value = "INVOKE",
-                            target = "Lnet/minecraft/world/level/levelgen/SurfaceRules$Context;updateY"),
+                            target = "Lnet/minecraft/world/level/levelgen/SurfaceRules$Context;updateY(IIIIII)V"),
             index = 2,
-            require = 1)
-    private int drained$seabedStaysBare(int waterHeight) {
+            require = 0)
+    private int drained$seabedStaysBare6(int waterHeight) {
+        return this.drained$seabed(waterHeight);
+    }
+
+    /** 26.2: {@code updateY(stoneDepthAbove, stoneDepthBelow, waterHeight, blockY)}. */
+    @Group(name = "drained$seabed", min = 1, max = 1)
+    @ModifyArg(
+            method = "buildSurface",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/level/levelgen/SurfaceRules$Context;updateY(IIII)V"),
+            index = 2,
+            require = 0)
+    private int drained$seabedStaysBare4(int waterHeight) {
+        return this.drained$seabed(waterHeight);
+    }
+
+    private int drained$seabed(int waterHeight) {
         if (!DrainedConfig.bareOceanFloors() || !DrainedConfig.drainWater()) return waterHeight;
         // MIN_VALUE means "no fluid found in this column" — which, in a drained world, is every
         // column. Answer with the sea level so the rules paint a sea floor below it and leave

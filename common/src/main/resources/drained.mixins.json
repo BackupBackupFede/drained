@@ -5,17 +5,16 @@
   "compatibilityLevel": "${mixin_compat}",
   "mixins": [
     "AquiferMixin",
+    "DedicatedServerMixin",
     "DeltaFeatureMixin",
+    "DripstoneClusterFeatureMixin",
     "LakeFeatureMixin",
     "LootTableMixin",
-    "NetherWorldCarverMixin",
     "NoiseBasedChunkGeneratorMixin",
     "OceanMonumentPieceMixin",
     "RuinedPortalPieceMixin",
-    "SpringFeatureMixin",
-    "SurfaceRuleStateMixin",
-    "SurfaceSystemMixin",
-    "WorldCarverMixin"
+    "WaterloggedVegetationPatchFeatureMixin",
+    ${worldgen_mixins}
   ],
   "client": [],
   "injectors": {

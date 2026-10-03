@@ -64,9 +64,5 @@ public final class Drained {
                 DrainedConfig.cryingPortals() ? "on" : "off",
                 Math.round(DrainedConfig.realObsidianChance() * 100.0F),
                 DrainedConfig.removeObsidianFromLoot() ? "obsidian removed" : "vanilla");
-
-        // Off unless -Ddrained.selfcheck=true. Worth running on every MATRIX line after a
-        // Minecraft version bump: it is the only thing that proves the mixins still apply.
-        DrainedSelfCheck.runIfRequested();
     }
 }
