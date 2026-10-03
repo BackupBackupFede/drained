@@ -2,7 +2,7 @@
 
 **No water, no lava, nowhere — and the Nether portal becomes a lock.**
 
-Multiloader Minecraft mod: one branch serves **NeoForge and Fabric** on **1.21.1 and 26.2**.
+Multiloader Minecraft mod: one branch serves **NeoForge and Fabric** on **1.21.1, 26.2 and 26.3**.
 Pure server-side (Tier A): it works against a **vanilla client**, and only the server needs it.
 
 ---
@@ -122,7 +122,7 @@ $env:JAVA_HOME = 'C:\path\to\jdk-25'
 
 ```bash
 ./gradlew build                             # default line (26.2)
-./gradlew build -Pminecraft_version=1.21.1  # the other MATRIX line
+./gradlew build -Pminecraft_version=1.21.1  # any other MATRIX line (1.21.1, 26.3)
 ```
 
 In PowerShell the property must be quoted — `'-Pminecraft_version=1.21.1'`.
@@ -177,14 +177,17 @@ traps are worth repeating here:
 "It compiles" proves nothing here — Mixin resolves none of its targets until runtime — and "the
 server started" proves little more, because half the targets are cold classes.
 
-**`DrainedSelfCheck`** force-loads every mixin target at init, turning a bad injection point into an
-immediate, loud failure. It is off unless you ask for it:
+**`DrainedSelfTest`** runs on a dedicated server and halts it when done. It force-loads every mixin
+target, turning a bad injection point into an immediate, loud failure, then generates fresh chunks
+far from spawn and counts the water and lava left underground and in the Nether's lava sea — which
+must be zero. It is off unless you ask for it; `selftest.ps1` runs it on every loader and every line
+of MATRIX and prints one line each:
 
-```bash
-DRAINED_SELFCHECK=true ./gradlew :fabric:runServer
+```powershell
+.\selftest.ps1
 ```
 
-Run it on every line of MATRIX after a Minecraft version bump. It is what caught two of this mod's
+Run it after every Minecraft version bump. The class-loading half is what caught two of this mod's
 build-time bugs.
 
 ### What has actually been measured
