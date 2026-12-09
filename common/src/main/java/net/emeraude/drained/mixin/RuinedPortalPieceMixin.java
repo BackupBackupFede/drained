@@ -49,7 +49,15 @@ public abstract class RuinedPortalPieceMixin {
 
     @ModifyArg(
             method = {
-                // 26.2
+                // 26.4 — HolderLookup.Provider became HolderGetter.Provider
+                "makeSettings(Lnet/minecraft/core/HolderGetter$Provider;"
+                        + "Lnet/minecraft/world/level/block/Mirror;"
+                        + "Lnet/minecraft/world/level/block/Rotation;"
+                        + "Lnet/minecraft/world/level/levelgen/structure/structures/RuinedPortalPiece$VerticalPlacement;"
+                        + "Lnet/minecraft/core/BlockPos;"
+                        + "Lnet/minecraft/world/level/levelgen/structure/structures/RuinedPortalPiece$Properties;)"
+                        + "Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings;",
+                // 26.2 / 26.3
                 "makeSettings(Lnet/minecraft/core/HolderLookup$Provider;"
                         + "Lnet/minecraft/world/level/block/Mirror;"
                         + "Lnet/minecraft/world/level/block/Rotation;"
