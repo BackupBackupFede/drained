@@ -1,5 +1,6 @@
 package net.emeraude.drained;
 
+import net.emeraude.drained.compat.Structures;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -144,7 +145,7 @@ public final class DrainedSelfTest {
                             // is what makes "0 water" mean something for that source.
                             if (chunk.getBlockState(pos).is(Blocks.DRIPSTONE_BLOCK)) dripstone++;
                             if (fluid.isEmpty()) continue;
-                            if (level.structureManager().getStructureWithPieceAt(pos, (Predicate<Holder<Structure>>) h -> true).isValid()) {
+                            if (Structures.isReal(level.structureManager().getStructureWithPieceAt(pos, (Predicate<Holder<Structure>>) h -> true))) {
                                 inStructures++;
                                 continue;
                             }

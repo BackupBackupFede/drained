@@ -2,7 +2,7 @@
 
 **No water, no lava, nowhere — and the Nether portal becomes a lock.**
 
-Multiloader Minecraft mod: one branch serves **NeoForge and Fabric** on **1.21.1, 26.2 and 26.3**.
+Multiloader Minecraft mod: one branch serves **NeoForge and Fabric** on **1.21.1, 26.2, 26.3 and 26.4**.
 Pure server-side (Tier A): it works against a **vanilla client**, and only the server needs it.
 
 ---
