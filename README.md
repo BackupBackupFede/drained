@@ -1,5 +1,7 @@
 # Drained
 
+[Download on Modrinth](https://modrinth.com/mod/drained) · [All projects](https://github.com/BackupBackupFede)
+
 **No water, no lava, nowhere — and the Nether portal becomes a lock.**
 
 Multiloader Minecraft mod: one branch serves **NeoForge and Fabric** on **1.21.1, 26.2, 26.3 and 26.4**.
@@ -241,3 +243,7 @@ bastions over the drained lava sea; and a real timed playthrough to settle `real
 ## License
 
 MIT. Support: <https://ko-fi.com/acesoverdeuces777>
+
+---
+
+See also: [clearness](https://github.com/BackupBackupFede/clearness) · [elite-enemies](https://github.com/BackupBackupFede/elite-enemies) · [xp-tonic](https://github.com/BackupBackupFede/xp-tonic)
